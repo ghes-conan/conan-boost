@@ -8,7 +8,7 @@ image=${ZBUILD_IMAGE:-gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest}
 zbuild="zbuild --image ${image}"
 
 name="boost"
-version="1.69.0"
+version="1.77.0"
 
 user="vatic"
 channel="stable"
@@ -19,7 +19,7 @@ echo "Going to build and upload ${package}"
 
 ${zbuild} "conan user -c"
 ${zbuild} "conan user -r=conan-vatic -p vatic devtools"
-${zbuild} "rm -rf ~/.conan/data/boost"
+#${zbuild} "rm -rf ~/.conan/data/boost"
 ${zbuild} "conan create . ${user}/${channel} --profile=gcc -s build_type=Release --build missing --build ${package}" && echo "GCC release done"
 ${zbuild} "conan create . ${user}/${channel} --profile=gcc -s build_type=Debug --build missing --build ${package}" &&  echo "GCC debug done"
 ${zbuild} "conan create . ${user}/${channel} --profile=default -s build_type=Release --build missing --build ${package}" && echo "GCC9 release done"
